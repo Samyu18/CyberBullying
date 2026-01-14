@@ -1,0 +1,140 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Moderator Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <h1>Moderator Control Panel</h1>
+  <p>User Monitoring • Enforcement • Analytics</p>
+</div>
+
+<div class="card">
+  <h2>User Threat Table</h2>
+
+  <table id="threatTable">
+    <tr>
+      <th>User</th>
+      <th>Low</th>
+      <th>Medium</th>
+      <th>High</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    {% for u in data %}
+    <tr>
+      <td>{{ u[0] }}</td>
+      <td>{{ u[1] }}</td>
+      <td>{{ u[2] }}</td>
+      <td>{{ u[3] }}</td>
+      <td>{{ u[4] }}</td>
+      <td><a href="/admin/reset/{{ u[0] }}">Reset</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card chart-box">
+  <h2>Violation Analytics</h2>
+  <canvas id="chart"></canvas>
+</div>
+
+<script>
+let low = 0, medium = 0, high = 0;
+
+document.querySelectorAll("#threatTable tr").forEach((row, index) => {
+  if(index === 0) return;
+  low += parseInt(row.children[1].innerText);
+  medium += parseInt(row.children[2].innerText);
+  high += parseInt(row.children[3].innerText);
+});
+
+new Chart(document.getElementById("chart"), {
+  type: "bar",
+  data: {
+    labels: ["Low", "Medium", "High"],
+    datasets: [{
+      data: [low, medium, high],
+      backgroundColor: ["#16a34a", "#f59e0b", "#dc2626"]
+    }]
+  },
+  options: {
+    animation: { duration: 1500 },
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Moderator Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <h1>Moderator Control Panel</h1>
+        <p>User Monitoring • Enforcement • Analytics</p>
+    </div>
+
+    <div class="card">
+        <h2>User Threat Overview</h2>
+
+        <table id="threatTable">
+            <tr>
+                <th>User</th>
+                <th>Low</th>
+                <th>Medium</th>
+                <th>High</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for u in data %}
+            <tr>
+                <td>{{ u[0] }}</td>
+                <td>{{ u[1] }}</td>
+                <td>{{ u[2] }}</td>
+                <td>{{ u[3] }}</td>
+                <td>{{ u[4] }}</td>
+                <td><a href="/admin/reset/{{ u[0] }}">Reset</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+  <h2 style="margin-top:40px;">Bystander Intervention Activity</h2>
+
+<table>
+<tr>
+    <th>Offender</th>
+    <th>Bystander</th>
+    <th>Action Taken</th>
+</tr>
+
+{% for b in bystanders %}
+<tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[1] }}</td>
+    <td>{{ b[2] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+
+</div>
+
+</body>
+</html>

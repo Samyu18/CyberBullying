@@ -1,0 +1,80 @@
+<!-- <link rel="stylesheet" href="/static/style.css">
+
+<div class="header">
+<h1>🔐 National AI Cyber Safety System</h1>
+</div>
+
+<div class="card">
+<form method="post">
+<textarea name="message" rows="4"
+placeholder="⚠ Think before you type. AI & Cybercrime monitoring active."
+required></textarea>
+<button>Submit Comment</button>
+</form>
+
+<div class="law-panel">
+<h3>⚖ Cyber Laws (India)</h3>
+<ul>
+<li>IT Act 66A – Offensive content</li>
+<li>IPC 504 – Intentional insult</li>
+<li>IPC 507 – Criminal intimidation</li>
+</ul>
+</div>
+</div> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Dashboard | Cyber Safety System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>🔐 National AI Cyber Safety System</h1>
+    <p>Real-time Monitoring • AI Moderation • User Protection</p>
+
+    <!-- LOGOUT BUTTON -->
+    <div style="position:absolute; top:20px; right:30px;">
+        <a href="/logout">
+            <button style="padding:8px 18px; font-size:13px;">
+                Logout
+            </button>
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Submit a Message / Comment</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert warning">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+    <form method="post">
+        <textarea name="message" rows="4"
+            placeholder="⚠ Think before you type. AI & Cybercrime monitoring active."
+            required></textarea>
+
+        <button>Submit Comment</button>
+    </form>
+
+    <div class="law-panel">
+        <h3>⚖ Cyber Laws (India)</h3>
+        <ul>
+            <li>IT Act 66A – Offensive content</li>
+            <li>IPC 504 – Intentional insult</li>
+            <li>IPC 507 – Criminal intimidation</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

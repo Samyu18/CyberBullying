@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Moderation Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- SOUND ALERT -->
+{% if status != "NORMAL" %}
+<audio autoplay>
+    <source src="/static/siren.mp3" type="audio/mpeg">
+</audio>
+{% endif %}
+
+<div class="header">
+    <h1>AI Moderation & Cyber Safety Result</h1>
+    <p>Real-time analysis | Automated enforcement | User protection</p>
+</div>
+
+<!-- MAIN RESULT CARD -->
+<div class="card {% if status != 'NORMAL' %}siren{% endif %}">
+
+    <!-- BASIC INFO -->
+    <h2>Message Analysis</h2>
+    <p><b>Detected Severity:</b> {{ severity }}</p>
+    <p><b>Confidence Score:</b> {{ score }}</p>
+    <p><b>Current Account Status:</b> {{ status }}</p>
+
+    <!-- RISK METER -->
+    <div class="risk-container">
+        <div class="risk-label">User Risk Level</div>
+        <div class="meter-bar">
+            <div class="meter-fill" style="--risk: {{ risk }}%;"></div>
+        </div>
+        <p>{{ risk }} / 100</p>
+    </div>
+
+    <!-- VIOLATION COUNTERS -->
+    <h3>Violation Summary</h3>
+    <div class="counter-grid">
+        <div class="counter-box">
+            <h3>{{ low }}</h3>
+            <p>Low Level</p>
+        </div>
+        <div class="counter-box">
+            <h3>{{ medium }}</h3>
+            <p>Medium Level</p>
+        </div>
+        <div class="counter-box">
+            <h3>{{ high }}</h3>
+            <p>High Level</p>
+        </div>
+    </div>
+
+    <!-- STATUS ALERTS -->
+    {% if status == "WARNING" %}
+    <div class="alert warning">
+        ⚠ <b>OFFICIAL WARNING NOTICE</b><br><br>
+        Your recent activity violates community guidelines.<br>
+        Further violations may result in account suspension or legal action.
+    </div>
+    <br>
+    <a href="/download_notice">📄 Download Official Warning (PDF)</a>
+
+    {% elif status == "BLOCKED" %}
+    <div class="alert blocked">
+        ⛔ <b>ACCOUNT BLOCKED</b><br><br>
+        Your account has been temporarily blocked due to repeated harassment.
+    </div>
+
+    {% elif status == "REPORTED" %}
+    <div class="alert reported">
+        🚨 <b>CYBERCRIME REPORT INITIATED</b><br><br>
+        Your activity has been logged and escalated to authorities.
+    </div>
+
+    {% if status != "NORMAL" %}
+<div class="bystander-box">
+    <h3>🤝 Bystander Intervention</h3>
+
+    <p>
+        Harmful content has been detected.  
+        Community members can help reduce harm and support affected users.
+    </p>
+
+    <form method="post" action="/bystander_action">
+        <input type="hidden" name="offender" value="{{ current_user.username }}">
+
+        <button name="action" value="support">
+            💙 Support the Victim
+        </button>
+
+        <button name="action" value="flag">
+            🚩 Flag Content
+        </button>
+
+        <button name="action" value="escalate">
+            📢 Request Moderator Review
+        </button>
+    </form>
+</div>
+{% endif %}
+
+
+    <!-- FIR PREVIEW -->
+    <div class="fir-preview">
+        <b>FIR PREVIEW (DEMO)</b><br><br>
+        Accused: {{ current_user.username }}<br>
+        Offence: Cyber Harassment / Online Abuse<br>
+        Evidence: AI-verified message logs<br>
+        Status: Under Investigation
+    </div>
+    {% endif %}
+
+    <!-- CONSEQUENCES -->
+    <div class="law-panel">
+        <h3>Possible Legal & Social Consequences</h3>
+        <ul>
+            <li>Permanent criminal record</li>
+            <li>Employment or college suspension</li>
+            <li>Passport / visa rejection</li>
+            <li>Public court proceedings</li>
+        </ul>
+    </div>
+
+    <br>
+    <a href="/">⬅ Return to Dashboard</a>
+
+</div>
+
+</body>
+</html>

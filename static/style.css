@@ -1,0 +1,326 @@
+/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #f4f6f8, #e9edf2);
+    color: #1f2937;
+}
+/* ================= TYPOGRAPHY SYSTEM ================= */
+
+html {
+    font-size: 16px; /* base */
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Headings */
+h1 {
+    font-size: 1.75rem; /* ~28px */
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.4rem; /* ~22px */
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+h3 {
+    font-size: 1.1rem; /* ~18px */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Paragraphs */
+p {
+    font-size: 0.95rem; /* ~15px */
+    color: #334155;
+    margin-bottom: 0.75rem;
+}
+
+/* Small helper text */
+.note {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 0.75rem;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: linear-gradient(90deg, #ffffff, #f1f5f9);
+    border-bottom: 1px solid #d1d5db;
+    padding: 22px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 26px;
+    letter-spacing: 0.5px;
+}
+
+.header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #475569;
+}
+
+/* ================= CARD ================= */
+.card {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 36px;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    animation: slideUp 0.8s ease forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= INPUTS ================= */
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    background: #f8fafc;
+}
+
+textarea {
+    resize: none;
+    min-height: 110px;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+    background: #ffffff;
+}
+
+/* ================= BUTTON ================= */
+button {
+    margin-top: 18px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(15,118,110,0.4);
+}
+
+/* ================= ALERT STATES ================= */
+.alert {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+}
+
+.alert.warning {
+    background: #fff7ed;
+    border-left: 6px solid #f59e0b;
+}
+
+.alert.blocked {
+    background: #fef2f2;
+    border-left: 6px solid #dc2626;
+}
+
+.alert.reported {
+    background: #f5f3ff;
+    border-left: 6px solid #7c3aed;
+}
+
+/* ================= RISK METER ================= */
+.risk-container {
+    margin-top: 28px;
+}
+
+.risk-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.meter-bar {
+    height: 18px;
+    width: 100%;
+    background: linear-gradient(90deg, #16a34a, #f59e0b, #dc2626);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: rgba(255,255,255,0.75);
+    animation: growMeter 2s forwards;
+}
+
+@keyframes growMeter {
+    to { width: var(--risk); }
+}
+
+/* ================= COUNTERS ================= */
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.counter-box {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.counter-box h3 {
+    font-size: 24px;
+    color: #0f766e;
+}
+
+/* ================= FIR PREVIEW ================= */
+.fir-preview {
+    margin-top: 30px;
+    padding: 22px;
+    background: #f9fafb;
+    border-radius: 14px;
+    border-left: 6px solid #dc2626;
+    font-family: "Courier New", monospace;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+}
+
+/* ================= SIREN ================= */
+.siren {
+    animation: sirenFlash 0.8s infinite;
+}
+
+@keyframes sirenFlash {
+    0% { box-shadow: 0 0 0 rgba(220,38,38,0); }
+    50% { box-shadow: 0 0 35px rgba(220,38,38,0.8); }
+    100% { box-shadow: 0 0 0 rgba(220,38,38,0); }
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+th {
+    background: #f1f5f9;
+}
+
+/* ================= LINKS ================= */
+a {
+    color: #0f766e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ================= CHART ================= */
+.chart-box {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+p {
+    color: #334155;
+}
+#helpPopup h2 {
+    color: #0f766e;
+}
+
+#helpPopup button {
+    width: 100%;
+}
+/* ================= SPACING IMPROVEMENTS ================= */
+
+.card > * + * {
+    margin-top: 1rem; /* space between elements */
+}
+
+form > * + * {
+    margin-top: 0.75rem;
+}
+/* ================= BYSTANDER INTERVENTION ================= */
+
+.bystander-box {
+    margin-top: 30px;
+    padding: 24px;
+    background: #f1f5f9;
+    border-radius: 14px;
+    border-left: 6px solid #0f766e;
+}
+
+.bystander-box h3 {
+    margin-bottom: 10px;
+}
+
+.bystander-box p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.bystander-box button {
+    margin-right: 10px;
+    margin-top: 8px;
+}
